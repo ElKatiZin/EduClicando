@@ -11,9 +11,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-
 public class Instrucao {
-    @Column(name = "Instrução", columnDefinition = "256", nullable = false)
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -22,7 +20,7 @@ public class Instrucao {
     @Column(length = 2048)
     private String linkImagem;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "licao_id")
+    @ManyToOne
+    @JoinColumn(name = "licao")
     private Licao licao;
 }
