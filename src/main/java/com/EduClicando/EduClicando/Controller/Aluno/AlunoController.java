@@ -1,20 +1,22 @@
 package com.EduClicando.EduClicando.Controller.Aluno;
 
+import com.EduClicando.EduClicando.Models.Aluno;
 import com.EduClicando.EduClicando.Service.AlunoService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping("/educlicando/aluno")
+@RequestMapping("/aluno")
 public class AlunoController {
 
     private final AlunoService alunoService;
 
-    @PostMapping("/Registro")
-    public void registrarAluno(){
-
+    @PostMapping("/registro")
+    @ResponseStatus(HttpStatus.CREATED)
+    public Aluno registrarAluno(@RequestBody@Valid AlunoRequestCreate novoAluno){
+        return alunoService.registroAluno(novoAluno);
     }
 }
