@@ -20,7 +20,7 @@ public class AlunoService {
         novoAluno.setTelefone(alunoNovo.telefone());
         novoAluno.setEmail(alunoNovo.email());
         novoAluno.setSenha(alunoNovo.senha());
-//        alunoRepository.save(novoAluno);
+//       alunoRepository.save(novoAluno);
         return novoAluno;
     }
 }
