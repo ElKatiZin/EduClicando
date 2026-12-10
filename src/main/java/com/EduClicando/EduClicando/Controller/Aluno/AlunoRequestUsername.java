@@ -1,4 +1,4 @@
-package com.EduClicando.EduClicando.Models.Aluno;
+package com.EduClicando.EduClicando.Models;
 
 import java.time.LocalDate;
 
