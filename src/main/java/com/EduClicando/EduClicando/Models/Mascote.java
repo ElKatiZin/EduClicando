@@ -13,11 +13,15 @@ import lombok.Setter;
 @Entity
 
 @Table(name = "Mascote")
+
 public class Mascote {
 
     @Id
-    @OneToOne(cascade = CascadeType.ALL)
+    @Column(name = "id_usuario")
+    private String telefoneDoUsuario;
+
     @JoinColumn(name = "id_usuario")
+    @OneToOne(cascade = CascadeType.ALL)
     private Aluno aluno;
 
     @Column (name = "Nome_Mascote")

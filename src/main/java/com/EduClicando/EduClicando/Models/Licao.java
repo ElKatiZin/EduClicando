@@ -15,7 +15,6 @@ import java.util.List;
 @Entity
 
 public class Licao {
-    @Column(nullable = false)
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -28,10 +27,10 @@ public class Licao {
     @JoinColumn(name = "curso_id")
     private Curso curso;
 
-    @OneToMany(mappedBy = "questao")
+    @OneToMany(mappedBy = "licao", cascade = CascadeType.ALL)
     private List<Questao> questaoList;
 
-    @OneToMany(mappedBy = "instrucao")
+    @OneToMany(mappedBy = "licao", cascade = CascadeType.ALL)
     private List<Instrucao> instrucaoList;
 
 }

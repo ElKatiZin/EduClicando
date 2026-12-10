@@ -14,16 +14,17 @@ import lombok.Setter;
 
 public class Alternativa {
     @Id
+    @GeneratedValue (strategy = GenerationType.SEQUENCE)
     private Long id;
     @Column (nullable = false, length = 256)
     private String letra;
     @Column (nullable = false, name = "Alternativa_Correta")
-    private Boolean correta;
+    private boolean correta;
     @Column (nullable = false, length = 256)
     private String resposta;
 
-    @JoinColumn (name = "questao_id")
     @ManyToOne
+    @JoinColumn (name = "questao")
     private Questao questao;
 
 }
