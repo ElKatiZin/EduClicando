@@ -19,7 +19,7 @@ public class Alternativa {
     @Column (nullable = false, length = 256)
     private String letra;
     @Column (nullable = false, name = "Alternativa_Correta")
-    private boolean correta;
+    private Boolean correta;
     @Column (nullable = false, length = 256)
     private String resposta;
 

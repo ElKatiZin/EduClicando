@@ -1,12 +1,5 @@
-package com.EduClicando.EduClicando.Models;
+package com.EduClicando.EduClicando.Controller.Aluno;
 
-import java.time.LocalDate;
-
-public record AlunoRequest (String telefone,
-                            String nome,
-                            String nomeDeUsuario,
-                            String email,
-                            String senha,
-                            LocalDate dNasc){
+public record AlunoRequestUsername(String nomeDeUsuario){
 
 }

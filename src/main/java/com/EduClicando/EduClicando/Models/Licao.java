@@ -19,7 +19,6 @@ public class Licao {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private double nivel;
     @Column(length = 256, nullable = false)
     private String nome;
 

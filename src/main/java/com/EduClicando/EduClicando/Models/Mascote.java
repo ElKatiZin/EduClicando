@@ -24,10 +24,9 @@ public class Mascote {
     @OneToOne(cascade = CascadeType.ALL)
     private Aluno aluno;
 
-    @Column (name = "Nome_Mascote")
     private String nome;
     private Integer fome;
-    private Integer tedio;
+    private Integer entretenimento;
     private Double matematica;
     private Double portugues;
     private Double tecnologia;

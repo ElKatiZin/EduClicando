@@ -2,10 +2,13 @@ package com.EduClicando.EduClicando.Service;
 
 import com.EduClicando.EduClicando.Controller.Comida.ComidaRequest;
 import com.EduClicando.EduClicando.Controller.Comida.ComidaResponse;
+import com.EduClicando.EduClicando.Models.Aluno;
 import com.EduClicando.EduClicando.Models.Comida;
 import com.EduClicando.EduClicando.Repository.ComidaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -15,7 +18,7 @@ public class ComidaService {
     // checar se comida já existe
     // comida sacia V
     // comida preço V
-    public final ComidaRepository ComidaRepository;
+    public final ComidaRepository comidaRepository;
 
     public void AdicionarComida (ComidaRequest comida) {
         if (comida.comidaNome().isEmpty()||comida.comidaNome().isBlank()) {
@@ -32,40 +35,25 @@ public class ComidaService {
         comidanova.setComidaValor(comida.comidaValor());
         comidanova.setFomeSaciada(comida.fomeSaciada());
         comidanova.setImgLink(comida.imgLink());
-        ComidaRepository.save(comidanova);
-    }
-    public void AlterarComida (ComidaRequest comida, String id) {
-        var comidanova = ComidaRepository.getReferenceById(id);
-        if (!comida.comidaNome().isEmpty()) {
-            comidanova.setComidaNome(comida.comidaNome());
-        }
-        if (!comida.comidaValor().equals(0)||comida.comidaValor().describeConstable().isEmpty()) {
-            comidanova.setComidaValor(comida.comidaValor());
-        }
-        if (comida.fomeSaciada() > 0) {
-            comidanova.setFomeSaciada(comida.fomeSaciada());
-        }
-        if (!comida.imgLink().isBlank()) {
-            comidanova.setImgLink(comida.imgLink());
-        }
+        comidaRepository.save(comidanova);
     }
 
-    // nesse caso, só se pode achar as comidas clicando nos icones da loja, sem pesquisa
-    public ComidaResponse conferirComidaPorId(String id){
+    public Comida AlterarComida (ComidaRequest comida, String id) {
+        var comidanova = findComida(id);
+        comidanova.setComidaNome(comida.comidaNome());
+        comidanova.setComidaValor(comida.comidaValor());
+        comidanova.setFomeSaciada(comida.fomeSaciada());
+        comidanova.setImgLink(comida.imgLink());
 
-        var comidaPedida = ComidaRepository.getReferenceById(id);
-        return new ComidaResponse(comidaPedida.getComidaNome(), comidaPedida.getComidaValor(), comidaPedida.getFomeSaciada(), comidaPedida.getImgLink());
+        return comidanova;
+    }
+    public Comida findComida(String id) {
+        Optional<Comida> optComida = comidaRepository.findById(id);
+        Comida comida = optComida.orElse(null);
+        return comida;
     }
 
     public void apagarComida(String id){
-        ComidaRepository.delete(ComidaRepository.getReferenceById(id));
+        comidaRepository.delete(comidaRepository.getReferenceById(id));
     }
-//Paginar display das comidas
-
-//    public Page<Comida> comidaPage(){
-//        for (int i = 0; i < 10; i++) {
-//            ComidaRepository.
-//        }
-//
-//    }
 }

@@ -21,7 +21,7 @@ public class Curso {
     @Column(length = 256, nullable = false)
     private String nomeDoCurso;
     @Column(length = 2048, nullable = false)
-    private Long descricao;
+    private String descricao;
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "curso")
     private List<Licao> licaoList;
 
